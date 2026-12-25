@@ -35,7 +35,7 @@ import feign.FeignException;
 @Service
 public class DocumentServiceImpl implements DocumentService {
 
-    private static final Set<String> STAFF_ROLES = Set.of("ADMIN", "AGENT");
+    private static final Set<String> STAFF_ROLES = Set.of("ADMIN", "AGENT", "SERVICE");
 
     private final DocumentRepository repository;
     private final CustomerFeignClient customerClient;

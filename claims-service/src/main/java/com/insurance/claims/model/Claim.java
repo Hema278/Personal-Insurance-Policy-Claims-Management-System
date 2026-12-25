@@ -57,6 +57,23 @@ public class Claim {
     @Column(nullable = false)
     private ClaimStatus status;
 
+    @Column(length = 1000)
+    private String assessmentNotes;
+
+    private BigDecimal recommendedSettlementAmount;
+
+    @Column(length = 20)
+    private String decision;
+
+    @Column(length = 1000)
+    private String decisionReason;
+
+    private BigDecimal approvedAmount;
+
+    private LocalDateTime assessedAt;
+
+    private LocalDateTime decidedAt;
+
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 

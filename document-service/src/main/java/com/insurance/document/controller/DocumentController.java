@@ -43,7 +43,7 @@ public class DocumentController {
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAnyRole('ADMIN','AGENT','CUSTOMER')")
+    @PreAuthorize("hasAnyRole('ADMIN','AGENT','CUSTOMER','SERVICE')")
     public DocumentResponseDTO uploadDocument(
             @RequestPart("file") MultipartFile file,
             @Valid @ModelAttribute DocumentRequestDTO request,
@@ -62,7 +62,7 @@ public class DocumentController {
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN','AGENT','CUSTOMER')")
+    @PreAuthorize("hasAnyRole('ADMIN','AGENT','CUSTOMER','SERVICE')")
     public DocumentResponseDTO getDocumentMetadata(
             @PathVariable Long id,
             @RequestHeader(value = "X-User-Customer-Id", required = false) Long requesterCustomerId,
@@ -75,7 +75,7 @@ public class DocumentController {
     }
 
     @GetMapping("/{id}/download")
-    @PreAuthorize("hasAnyRole('ADMIN','AGENT','CUSTOMER')")
+    @PreAuthorize("hasAnyRole('ADMIN','AGENT','CUSTOMER','SERVICE')")
     public ResponseEntity<Resource> downloadDocument(
             @PathVariable Long id,
             @RequestHeader(value = "X-User-Customer-Id", required = false) Long requesterCustomerId,
@@ -98,7 +98,7 @@ public class DocumentController {
     }
 
     @GetMapping("/customer/{customerId}")
-    @PreAuthorize("hasAnyRole('ADMIN','AGENT','CUSTOMER')")
+    @PreAuthorize("hasAnyRole('ADMIN','AGENT','CUSTOMER','SERVICE')")
     public List<DocumentResponseDTO> getDocumentsByCustomer(
             @PathVariable Long customerId,
             @RequestHeader(value = "X-User-Customer-Id", required = false) Long requesterCustomerId,
@@ -112,7 +112,7 @@ public class DocumentController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize("hasAnyRole('ADMIN','AGENT','CUSTOMER')")
+    @PreAuthorize("hasAnyRole('ADMIN','AGENT','CUSTOMER','SERVICE')")
     public void deleteDocument(
             @PathVariable Long id,
             @RequestHeader(value = "X-User-Customer-Id", required = false) Long requesterCustomerId,

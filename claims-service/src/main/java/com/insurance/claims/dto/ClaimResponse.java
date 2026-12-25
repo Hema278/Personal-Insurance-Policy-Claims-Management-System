@@ -25,6 +25,13 @@ public class ClaimResponse {
     private BigDecimal claimAmount;
     private LocalDate incidentDate;
     private ClaimStatus status;
+    private String assessmentNotes;
+    private BigDecimal recommendedSettlementAmount;
+    private String decision;
+    private String decisionReason;
+    private BigDecimal approvedAmount;
+    private LocalDateTime assessedAt;
+    private LocalDateTime decidedAt;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }
